@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlameBase — Multi-User Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="auth-screen">
+  <div class="auth-grid-bg"></div>
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🔥</div>
+      <h1>Flame<span>Base</span></h1>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" data-tab="login">Sign In</div>
+      <div class="auth-tab" data-tab="register">Register</div>
+    </div>
+    <form id="form-login" class="auth-form active">
+      <div class="form-group"><label class="form-label">Email</label><input id="login-email" type="email" class="form-input" placeholder="you@example.com" required /></div>
+      <div class="form-group"><label class="form-label">Password</label><input id="login-password" type="password" class="form-input" placeholder="••••••••" required /></div>
+      <button id="login-btn" type="submit" class="btn btn-primary">Sign In →</button>
+      <div id="login-error" class="auth-error"></div>
+    </form>
+    <form id="form-register" class="auth-form">
+      <div class="form-group"><label class="form-label">Full Name</label><input id="reg-name" type="text" class="form-input" placeholder="John Doe" required /></div>
+      <div class="form-group"><label class="form-label">Email</label><input id="reg-email" type="email" class="form-input" placeholder="you@example.com" required /></div>
+      <div class="form-group"><label class="form-label">Password</label><input id="reg-password" type="password" class="form-input" placeholder="Min. 6 characters" required /></div>
+      <button id="reg-btn" type="submit" class="btn btn-primary">Create Account →</button>
+      <div id="reg-error" class="auth-error"></div>
+    </form>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app-screen">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo"><div class="logo-icon">🔥</div><div class="logo-text">Flame<span>Base</span></div></div>
+    </div>
+    <div class="sidebar-project">
+      <div class="project-label">Project</div>
+      <div class="project-name"><div class="status-dot"></div>my-app-default</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Build</div>
+      <div class="nav-item active" id="nav-overview" onclick="navigate('overview')"><span class="nav-icon">⬡</span> Overview</div>
+      <div class="nav-item" id="nav-database" onclick="navigate('database')"><span class="nav-icon">🗄</span> Firestore DB</div>
+      <div class="nav-item" id="nav-storage" onclick="navigate('storage')"><span class="nav-icon">☁️</span> Cloud Storage</div>
+      <div class="nav-item" id="nav-shared" onclick="navigate('shared')"><span class="nav-icon">🌐</span> Shared Files</div>
+      <div class="nav-item" id="nav-realtime" onclick="navigate('realtime')"><span class="nav-icon">⚡</span> Realtime</div>
+      <div class="nav-section-label" style="margin-top:8px">Account</div>
+      <div class="nav-item" id="nav-profile" onclick="navigate('profile')"><span class="nav-icon">👤</span> My Profile</div>
+      <div class="nav-item" id="nav-admin" onclick="navigate('admin')"><span class="nav-icon">🛡</span> Admin Panel</div>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar" id="user-avatar">U</div>
+      <div class="user-info">
+        <div class="user-name" id="user-name">User</div>
+        <div class="user-role" id="user-role">user</div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()" title="Sign out">⏻</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Overview</div>
+      <div class="topbar-right">
+        <span class="badge badge-green"><span style="width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block"></span> Live</span>
+        <span class="badge badge-blue">Multi-User</span>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <!-- OVERVIEW -->
+      <div id="panel-overview" class="panel active">
+        <div class="stats-grid">
+          <div class="stat-card orange"><div class="stat-label">My Files</div><div class="stat-value" id="ov-files">—</div><div class="stat-icon">☁️</div></div>
+          <div class="stat-card green"><div class="stat-label">Collections</div><div class="stat-value" id="ov-collections">—</div><div class="stat-icon">🗂</div></div>
+          <div class="stat-card blue"><div class="stat-label">Total Users</div><div class="stat-value" id="ov-users">—</div><div class="stat-icon">👥</div></div>
+          <div class="stat-card red"><div class="stat-label">All Documents</div><div class="stat-value" id="ov-docs">—</div><div class="stat-icon">📝</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+          <div class="card">
+            <div class="card-header"><div class="card-title">💾 My Storage</div></div>
+            <div class="card-body">
+              <div id="ov-storage-bar">—</div>
+              <div style="margin-top:8px;font-size:12px;color:var(--text-muted)">Used: <span id="ov-storage-used">—</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">📊 Platform Stats</div></div>
+            <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div><div style="font-size:11px;color:var(--text-dim);margin-bottom:4px">TOTAL STORAGE</div><div style="font-size:18px;font-weight:700;color:var(--text)" id="ov-total-storage">—</div></div>
+              <div><div style="font-size:11px;color:var(--text-dim);margin-bottom:4px">ACTIVE TODAY</div><div style="font-size:18px;font-weight:700;color:var(--text)" id="ov-active-today">—</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">📋 Recent Activity</div></div>
+          <div class="card-body" id="ov-activity"><div class="empty-state"><div class="empty-icon">📋</div><div class="empty-title">Loading...</div></div></div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div id="panel-profile" class="panel">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">👤 My Profile</div>
+              <span id="prof-role-badge" class="badge badge-blue">user</span>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+                <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:white;overflow:hidden;flex-shrink:0">
+                  <img id="prof-avatar-preview" src="" style="display:none;width:100%;height:100%;object-fit:cover" />
+                  <span id="prof-avatar-letter">U</span>
+                </div>
+                <div>
+                  <div style="font-size:15px;font-weight:700;color:var(--text)" id="prof-display-name">—</div>
+                  <div style="font-size:12px;color:var(--text-muted)" id="prof-display-email">—</div>
+                  <div style="font-size:11px;color:var(--text-dim);margin-top:3px">Joined: <span id="prof-joined">—</span> · Last login: <span id="prof-last-login">—</span></div>
+                </div>
+              </div>
+              <form id="form-profile" onsubmit="saveProfile(event)">
+                <div class="form-group"><label class="form-label">Display Name</label><input id="prof-name" type="text" class="form-input" required /></div>
+                <div class="form-group"><label class="form-label">Email (cannot change)</label><input id="prof-email" type="email" class="form-input" disabled style="opacity:0.5" /></div>
+                <div class="form-group"><label class="form-label">Bio</label><textarea id="prof-bio" class="form-textarea" style="min-height:70px" placeholder="Tell others about yourself..."></textarea></div>
+                <div class="form-group"><label class="form-label">Avatar URL (optional)</label><input id="prof-avatar-url" type="url" class="form-input" placeholder="https://example.com/photo.jpg" /></div>
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+              </form>
+            </div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-header"><div class="card-title">💾 Storage Usage</div></div>
+              <div class="card-body">
+                <div id="prof-storage-bar">—</div>
+                <div style="margin-top:10px;font-size:12px;color:var(--text-dim)">Files are stored on Cloudinary. Delete files to free up space.</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">🔑 Change Password</div></div>
+              <div class="card-body">
+                <form id="form-password" onsubmit="changePassword(event)">
+                  <div class="form-group"><label class="form-label">Current Password</label><input id="pwd-current" type="password" class="form-input" placeholder="••••••••" required /></div>
+                  <div class="form-group"><label class="form-label">New Password</label><input id="pwd-new" type="password" class="form-input" placeholder="Min. 6 characters" required /></div>
+                  <div class="form-group"><label class="form-label">Confirm New Password</label><input id="pwd-confirm" type="password" class="form-input" placeholder="Repeat new password" required /></div>
+                  <button type="submit" class="btn btn-primary">Update Password</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DATABASE -->
+      <div id="panel-database" class="panel">
+        <div class="db-layout">
+          <div>
+            <div class="card">
+              <div class="card-header"><div class="card-title">🗂 Collections</div></div>
+              <div class="card-body" style="padding:8px"><div id="collections-list"><div class="empty-state" style="padding:24px"><div class="empty-icon">🗂</div><div class="empty-title">No collections</div></div></div></div>
+            </div>
+            <div class="card" style="margin-top:16px">
+              <div class="card-header"><div class="card-title">➕ Add Document</div></div>
+              <div class="card-body">
+                <form id="doc-form">
+                  <div class="form-group"><label class="form-label">Collection Name</label><input id="doc-collection" type="text" class="form-input" placeholder="e.g. products" required /></div>
+                  <div class="form-group"><label class="form-label">Data (JSON)</label><textarea id="doc-data" class="form-textarea" placeholder='{"name":"Alice","age":30}' required></textarea></div>
+                  <button type="submit" class="btn btn-primary">Add Document</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><div class="card-title" id="docs-panel-title">📁 Select a collection</div></div>
+              <div style="overflow-x:auto">
+                <table class="data-table">
+                  <thead><tr><th>Document ID</th><th>Data</th><th>Created</th><th>Actions</th></tr></thead>
+                  <tbody id="docs-tbody"><tr><td colspan="4"><div class="empty-state"><div class="empty-icon">👈</div><div class="empty-title">Select a collection</div></div></td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORAGE -->
+      <div id="panel-storage" class="panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">☁️ Cloudinary Storage</div>
+            <span class="badge badge-blue">25GB Free · 100MB per file</span>
+          </div>
+          <div class="card-body">
+            <div class="drop-zone" id="drop-zone">
+              <div class="drop-zone-icon">📤</div>
+              <div class="drop-zone-text">Drop files here or click to upload</div>
+              <div class="drop-zone-sub">Images, videos, PDFs — up to 100MB each</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:12px">
+              <input type="checkbox" id="upload-public" style="width:16px;height:16px;accent-color:var(--accent)" />
+              <label for="upload-public" style="font-size:13px;color:var(--text-muted);cursor:pointer">Make file public (visible to all users in Shared Files)</label>
+            </div>
+            <input type="file" id="file-input" class="hidden" onchange="handleFileSelect(this)" />
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📁 My Files</div>
+            <button class="btn btn-ghost btn-sm" onclick="loadFiles()">↺ Refresh</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr><th>File</th><th>Size</th><th>Type</th><th>Visibility</th><th>Uploaded</th><th>Actions</th></tr></thead>
+              <tbody id="files-tbody"><tr><td colspan="6"><div class="empty-state"><div class="empty-icon">☁️</div><div class="empty-title">No files yet</div></div></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHARED -->
+      <div id="panel-shared" class="panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🌐 Public Shared Files</div>
+            <button class="btn btn-ghost btn-sm" onclick="loadSharedFiles()">↺ Refresh</button>
+          </div>
+          <div style="font-size:12px;color:var(--text-muted);padding:12px 20px;border-bottom:1px solid var(--border)">
+            Files marked as public by any user appear here. Upload a file and toggle it to 🌐 Public to share it.
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr><th>File</th><th>Uploaded By</th><th>Size</th><th>Shared</th><th>Actions</th></tr></thead>
+              <tbody id="shared-tbody"><tr><td colspan="5"><div class="empty-state"><div class="empty-icon">🌐</div><div class="empty-title">No shared files yet</div></div></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- REALTIME -->
+      <div id="panel-realtime" class="panel">
+        <div class="card" style="overflow:hidden">
+          <div class="card-header">
+            <div class="card-title">⚡ Realtime Chat</div>
+            <div class="online-bar"><span style="width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span><span id="online-count" style="margin-left:6px">0</span> online</div>
+          </div>
+          <div id="chat-join-screen" class="card-body" style="text-align:center;padding:48px">
+            <div style="font-size:40px;margin-bottom:16px">⚡</div>
+            <div style="font-family:var(--sans);font-size:18px;font-weight:700;margin-bottom:8px">Join Realtime Chat</div>
+            <div style="color:var(--text-muted);margin-bottom:24px;font-size:13px">Connect with other users in real time</div>
+            <button class="btn btn-primary" style="width:auto;padding:12px 32px" onclick="joinChat()">Join as <strong id="chat-display-name">User</strong></button>
+          </div>
+          <div id="chat-main" class="hidden" style="flex-direction:column">
+            <div class="chat-messages" id="chat-messages" style="min-height:300px;max-height:400px"></div>
+            <div class="chat-input-bar">
+              <input id="chat-input" type="text" class="chat-input" placeholder="Type a message... (Enter to send)" />
+              <button class="btn btn-primary" style="width:auto" onclick="sendChatMessage()">Send ↑</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div id="panel-admin" class="panel">
+        <div class="stats-grid" style="grid-template-columns:repeat(5,1fr)">
+          <div class="stat-card blue"><div class="stat-label">Users</div><div class="stat-value" id="admin-user-count">—</div><div class="stat-icon">👥</div></div>
+          <div class="stat-card orange"><div class="stat-label">Files</div><div class="stat-value" id="admin-file-count">—</div><div class="stat-icon">☁️</div></div>
+          <div class="stat-card green"><div class="stat-label">Documents</div><div class="stat-value" id="admin-doc-count">—</div><div class="stat-icon">📝</div></div>
+          <div class="stat-card red"><div class="stat-label">Total Storage</div><div class="stat-value" style="font-size:18px" id="admin-storage">—</div><div class="stat-icon">💾</div></div>
+          <div class="stat-card orange"><div class="stat-label">Active Today</div><div class="stat-value" id="admin-active">—</div><div class="stat-icon">🟢</div></div>
+        </div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-header">
+            <div class="card-title">👥 All Users</div>
+            <button class="btn btn-ghost btn-sm" onclick="loadAdmin()">↺ Refresh</button>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="data-table">
+              <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Storage</th><th>Data</th><th>Last Login</th><th>Actions</th></tr></thead>
+              <tbody id="admin-users-tbody"><tr><td colspan="7"><div class="empty-state"><div class="empty-icon">👥</div><div class="empty-title">Loading...</div></div></td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">📋 Activity Log</div></div>
+          <div class="card-body" id="admin-activity-log"><div class="empty-state"><div class="empty-icon">📋</div><div class="empty-title">Loading...</div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+<script src="https://cdn.socket.io/4.7.0/socket.io.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const u = JSON.parse(localStorage.getItem('mf_user') || 'null');
+    if (u) {
+      const el = document.getElementById('chat-display-name');
+      if (el) el.textContent = u.name;
+    }
+  });
+</script>
+</body>
+</html>
